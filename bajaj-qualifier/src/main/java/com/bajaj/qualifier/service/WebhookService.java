@@ -75,10 +75,12 @@ public class WebhookService {
     }
 
     private String getQuestion2SQL() {
-        return "SELECT d.department_name, AVG(e.salary) AS avg_salary " +
-               "FROM employees e " +
-               "JOIN departments d ON e.department_id = d.id " +
-               "GROUP BY d.department_name " +
-               "ORDER BY avg_salary DESC";
+        return "SELECT e1.EMP_ID, e1.FIRST_NAME, e1.LAST_NAME, d.DEPARTMENT_NAME, " +
+               "COUNT(e2.EMP_ID) AS YOUNGER_EMPLOYEES_COUNT " +
+               "FROM EMPLOYEE e1 " +
+               "JOIN DEPARTMENT d ON e1.DEPARTMENT = d.DEPARTMENT_ID " +
+               "LEFT JOIN EMPLOYEE e2 ON e1.DEPARTMENT = e2.DEPARTMENT AND e2.DOB > e1.DOB " +
+               "GROUP BY e1.EMP_ID, e1.FIRST_NAME, e1.LAST_NAME, d.DEPARTMENT_NAME " +
+               "ORDER BY e1.EMP_ID DESC";
     }
 }
