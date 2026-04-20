@@ -1,0 +1,3 @@
+com\bajaj\qualifier\config\AppConfig.class
+com\bajaj\qualifier\BajajQualifierApplication.class
+com\bajaj\qualifier\service\WebhookService.class
